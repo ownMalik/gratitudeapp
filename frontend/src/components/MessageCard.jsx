@@ -78,13 +78,7 @@ export default function MessageCard({ msg, onChanged }) {
   }
 
   return (
-    <article
-      className="message-card fade-up"
-      style={{
-        borderLeft: `4px solid ${aura.color}`,
-        boxShadow: liked ? `0 8px 25px ${aura.glow}` : undefined,
-      }}
-    >
+    <article className="message-card fade-up">
       <header className="card-top">
         <Avatar name={msg.name} aura={msg.aura} size={38} />
         <div className="card-who">
@@ -97,7 +91,7 @@ export default function MessageCard({ msg, onChanged }) {
           )}
           <span className="card-time">{timeAgo(msg.createdAt)}</span>
         </div>
-        <span className="card-aura-tag" style={{ color: aura.color, background: aura.glow }}>
+        <span className="card-aura-tag" style={{ background: aura.glow }}>
           {aura.emoji} {aura.label}
         </span>
       </header>

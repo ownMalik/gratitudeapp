@@ -115,15 +115,14 @@ export default function JournalPage() {
       </header>
 
       <div className="stats-strip">
-        <StatCard icon="🔥" label="Current streak" value={jstats ? `${jstats.streak}d` : '…'} hint="consecutive days" accent="#fbbf24" />
-        <StatCard icon="🏆" label="Longest streak" value={jstats ? `${jstats.longestStreak}d` : '…'} accent="#f472b6" />
-        <StatCard icon="📖" label="Total entries" value={jstats ? jstats.total : '…'} accent="#a78bfa" />
+        <StatCard icon="🔥" label="Current streak" value={jstats ? `${jstats.streak}d` : '…'} hint="consecutive days" />
+        <StatCard icon="🏆" label="Longest streak" value={jstats ? `${jstats.longestStreak}d` : '…'} />
+        <StatCard icon="📖" label="Total entries" value={jstats ? jstats.total : '…'} />
         <StatCard
           icon="🌤️"
           label="Avg mood (30d)"
           value={jstats?.avgMood ? MOODS.find((m) => m.value === Math.round(jstats.avgMood))?.emoji || '🙂' : '—'}
           hint={jstats?.avgMood ? ` ${(Math.round(jstats.avgMood * 10) / 10).toFixed(1)}/5` : 'no data yet'}
-          accent="#34d399"
         />
       </div>
 

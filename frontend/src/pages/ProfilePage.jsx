@@ -101,9 +101,9 @@ export default function ProfilePage() {
       </header>
 
       <div className="stats-strip">
-        <StatCard icon="📝" label="Messages" value={stats.posts} accent="#fbbf24" />
-        <StatCard icon="💖" label="Likes received" value={stats.likesReceived} accent="#f472b6" />
-        <StatCard icon="💬" label="Replies received" value={stats.commentsReceived} accent="#a78bfa" />
+        <StatCard icon="📝" label="Messages" value={stats.posts} />
+        <StatCard icon="💖" label="Likes received" value={stats.likesReceived} />
+        <StatCard icon="💬" label="Replies received" value={stats.commentsReceived} />
       </div>
 
       <h2 className="section-title">{isMe ? 'Your messages' : `Messages from ${profile.username}`}</h2>

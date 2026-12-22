@@ -1,6 +1,6 @@
 import { auraOf } from '../lib/constants'
 
-/** Gradient initial avatar tinted by aura. */
+/** Soft aura-tinted initial avatar. */
 export default function Avatar({ name = '?', aura = 'wonder', emoji, size = 40 }) {
   const a = auraOf(aura)
   const initial = (name || '?').trim().charAt(0).toUpperCase()
@@ -10,9 +10,9 @@ export default function Avatar({ name = '?', aura = 'wonder', emoji, size = 40 }
       style={{
         width: size,
         height: size,
-        fontSize: size * 0.42,
-        background: emoji ? 'var(--bg-elevated)' : `linear-gradient(135deg, ${a.color}, ${a.glow})`,
-        border: `1.5px solid ${a.color}`,
+        fontSize: size * 0.4,
+        background: emoji ? 'var(--bg-2)' : a.glow,
+        border: `1px solid ${emoji ? 'var(--border)' : a.color}`,
       }}
       aria-hidden="true"
     >

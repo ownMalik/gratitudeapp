@@ -105,10 +105,10 @@ export default function WallPage() {
 
       {stats && (
         <div className="stats-strip">
-          <StatCard icon="📝" label="Thoughts shared" value={stats.totalMessages.toLocaleString()} accent="#fbbf24" />
-          <StatCard icon="💖" label="Warmth sent" value={stats.totalLikes.toLocaleString()} accent="#f472b6" />
-          <StatCard icon="💬" label="Replies" value={stats.totalComments.toLocaleString()} accent="#a78bfa" />
-          <StatCard icon="🧑‍🚀" label="Souls" value={stats.totalUsers.toLocaleString()} accent="#34d399" />
+          <StatCard icon="📝" label="Thoughts shared" value={stats.totalMessages.toLocaleString()} />
+          <StatCard icon="💖" label="Warmth sent" value={stats.totalLikes.toLocaleString()} />
+          <StatCard icon="💬" label="Replies" value={stats.totalComments.toLocaleString()} />
+          <StatCard icon="🧑‍🚀" label="Souls" value={stats.totalUsers.toLocaleString()} />
         </div>
       )}
 
@@ -145,7 +145,7 @@ export default function WallPage() {
             key={a.id}
             className={`chip ${aura === a.id ? 'active' : ''}`}
             onClick={() => setAura(a.id)}
-            style={aura === a.id ? { background: a.glow, borderColor: a.color, boxShadow: `0 0 14px ${a.glow}` } : undefined}
+            style={aura === a.id ? { background: a.glow, borderColor: a.color } : undefined}
           >
             {a.emoji} {a.label}
           </button>

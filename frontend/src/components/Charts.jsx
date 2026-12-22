@@ -99,12 +99,10 @@ export function Heatmap({ calendar }) {
   )
 }
 
-export function StatCard({ icon, label, value, hint, accent = 'var(--accent)' }) {
+export function StatCard({ icon, label, value, hint }) {
   return (
     <div className="stat-card card">
-      <span className="stat-icon" style={{ background: `${accent}22`, color: accent }}>
-        {icon}
-      </span>
+      <span className="stat-icon">{icon}</span>
       <div>
         <strong className="stat-value">{value}</strong>
         <span className="stat-label">{label}</span>

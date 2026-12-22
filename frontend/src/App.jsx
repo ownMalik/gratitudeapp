@@ -22,10 +22,6 @@ function ScrollToTop() {
 export default function App() {
   return (
     <div className="app-shell">
-      <div className="nebula-orb orb-1" aria-hidden="true" />
-      <div className="nebula-orb orb-2" aria-hidden="true" />
-      <div className="nebula-orb orb-3" aria-hidden="true" />
-
       <ScrollToTop />
       <Navbar />
 

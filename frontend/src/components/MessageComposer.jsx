@@ -15,8 +15,6 @@ export default function MessageComposer({ onPosted }) {
   const [sending, setSending] = useState(false)
   const [bursts, setBursts] = useState([])
 
-  const selected = AURAS.find((a) => a.id === aura) || AURAS[0]
-
   const burst = () => {
     const sparks = Array.from({ length: 16 }, (_, i) => ({
       id: Date.now() + i,
@@ -51,11 +49,7 @@ export default function MessageComposer({ onPosted }) {
   }
 
   return (
-    <form
-      className="gratitude-form card fade-up"
-      onSubmit={submit}
-      style={{ borderColor: selected.color, boxShadow: `0 12px 40px ${selected.glow}` }}
-    >
+    <form className="gratitude-form card fade-up" onSubmit={submit}>
       <div className="burst-layer">
         {bursts.map((b) => (
           <span key={b.id} className="floating-sparkle" style={{ left: `${b.left}%`, animationDelay: `${b.delay}s` }}>
@@ -67,11 +61,11 @@ export default function MessageComposer({ onPosted }) {
       <div className="composer-head">
         <h2>Share your gratitude</h2>
         {user ? (
-          <span className="badge" style={{ background: 'rgba(52,211,153,.15)', color: '#34d399' }}>
+          <span className="badge" style={{ background: 'var(--accent-soft)', color: 'var(--accent)' }}>
             posting as {user.username}
           </span>
         ) : (
-          <span className="badge" style={{ background: 'var(--bg-elevated)', color: 'var(--text-3)' }}>
+          <span className="badge" style={{ background: 'var(--bg-2)', color: 'var(--text-3)' }}>
             guest mode · <Link to="/register">create an account</Link> for a profile & journal
           </span>
         )}
